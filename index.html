@@ -1,0 +1,38 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#09050d">
+<meta name="description" content="一棵从星尘里长出来的圣诞树。"><meta property="og:title" content="送给冉的圣诞树"><meta property="og:description" content="点亮礼盒，收下这份圣诞祝福。">
+<title>送给冉的圣诞树</title>
+<style>
+:root{color-scheme:dark;--pink:#f9dce8;--body:#dfafc5;--base:#09050d}*{box-sizing:border-box}
+body{margin:0;min-height:100svh;background:var(--base);color:var(--pink);font:16px system-ui,"PingFang SC","Microsoft YaHei",sans-serif;display:grid;place-items:center}
+main{width:min(100%,900px);position:relative;isolation:isolate;overflow:hidden}
+#scene{display:block;width:100%;height:auto;aspect-ratio:660/535}
+#wish{position:absolute;top:27%;left:54%;right:4%;pointer-events:none}
+#wish>*{opacity:0;transform:translateY(10px);transition:opacity .85s,transform .85s}
+#wish .shown{opacity:1;transform:none}
+h1{color:#ffe9f4;font-family:"Snell Roundhand","Segoe Script","URW Chancery L",Georgia,serif;font-style:italic;font-weight:400;font-size:clamp(24px,5vw,51px);line-height:1.06;margin:0 0 .54em;text-wrap:balance}
+.to{font-size:clamp(18px,2.5vw,29px);margin:0 0 .65em;letter-spacing:.06em;color:#f1bdcf}
+.line{margin:.42em 0;color:var(--pink);font-size:clamp(14px,1.85vw,19px);line-height:1.65}
+#cover{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;text-align:center;padding:1.4rem;background:linear-gradient(180deg,#0a06143a,#0a050d02 66%,#0a050d40);transition:opacity .65s}
+#cover[hidden]{display:none} #cover.leaving{opacity:0;pointer-events:none}
+.cover-title{font:italic 400 clamp(34px,8vw,63px)/1.05 "Snell Roundhand","Segoe Script",Georgia,serif;color:#ffe5f1;margin:0 0 .34em}
+.cover-caption{margin:0 0 1.4rem;color:var(--body);letter-spacing:.12em}
+button{font:inherit;color:var(--pink);cursor:pointer}
+#start{min-height:49px;padding:0 1.75rem;border:1px solid #c473a2;border-radius:100px;background:#3d1932;box-shadow:0 0 24px #ff62a343}
+#start:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid #fff1dc;outline-offset:4px}
+#controls{position:absolute;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));display:flex;gap:8px;align-items:center}
+#controls[hidden]{display:none} .ctl{font-size:14px;min-height:38px;padding:0 .75rem;border:1px solid #7d4f6960;background:#1b0b21ce;border-radius:50px}
+#credit{position:absolute;left:14px;bottom:max(16px,env(safe-area-inset-bottom));font-size:12px;color:#cc9eb4;text-decoration:none}
+#credit:hover{text-decoration:underline}
+@media(max-width:570px) and (orientation:portrait){main{width:100%;max-width:520px}#scene{aspect-ratio:440/765}#wish{top:68%;left:5%;right:5%;text-align:center}h1{font-size:clamp(30px,9vw,48px);margin-bottom:.32em}.to{font-size:21px;margin-bottom:.2em}.line{font-size:15px;margin:.2em 0}#cover{align-content:start;padding-top:29%}}
+@media(prefers-reduced-motion:reduce){#wish>*,#cover{transition:none}}
+</style></head><body><main aria-label="送给冉的圣诞贺卡">
+<canvas id="scene" aria-hidden="true"></canvas>
+<section id="wish" aria-label="圣诞祝福" aria-hidden="true"><h1>Merry Christmas</h1><p class="to">To:冉</p><p class="line">愿你岁岁平安，事事如意。</p><p class="line">愿你喜欢的日子，都有星光。</p></section>
+<section id="cover"><p class="cover-title">Merry Christmas</p><p class="cover-caption">一份给冉的圣诞祝福</p><button id="start" type="button">点亮圣诞树</button></section>
+<a id="credit" href="https://ikson.com/music" target="_blank" rel="noopener">音乐：Christmas · Ikson</a>
+<nav id="controls" aria-label="播放控制" hidden><button class="ctl" id="music" type="button" aria-pressed="false">暂停音乐</button><button class="ctl" id="replay" type="button">重播开场</button></nav>
+<audio id="audio" preload="none" loop src="./christmas-ikson.mp3"></audio>
+<noscript>请在支持 JavaScript 的浏览器里打开这张贺卡。</noscript>
+<script src="./card.js" defer></script></main></body></html>
